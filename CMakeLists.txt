@@ -1,32 +1,24 @@
-cmake_minimum_required(VERSION 3.0.2)
+cmake_minimum_required(VERSION 3.8)
 project(hokuyo3d)
 
-## Find catkin and any catkin packages
-find_package(catkin REQUIRED COMPONENTS roscpp sensor_msgs)
-find_package(Boost 1.53 REQUIRED system serialization chrono thread)
-
-## Declare a catkin package
-catkin_package(
-  CATKIN_DEPENDS roscpp sensor_msgs
-)
-
-add_compile_options(-std=c++11)
-include_directories(${catkin_INCLUDE_DIRS} ${Boost_INCLUDE_DIRS} include)
-
-add_executable(hokuyo3d src/hokuyo3d.cpp)
-target_link_libraries(hokuyo3d ${catkin_LIBRARIES} ${Boost_LIBRARIES})
-
-if(CATKIN_ENABLE_TESTING)
-  find_package(roslint REQUIRED)
-  roslint_cpp()
-  roslint_add_test()
+if(NOT CMAKE_CXX_STANDARD)
+  set(CMAKE_CXX_STANDARD 17)
+endif()
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
 endif()
 
-install(TARGETS hokuyo3d
-  LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
-  RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
-)
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(sensor_msgs REQUIRED)
+find_package(Boost REQUIRED COMPONENTS system chrono serialization)
 
-install(DIRECTORY launch/
-  DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}/launch
-)
+add_executable(hokuyo3d_node src/hokuyo3d.cpp)
+target_include_directories(hokuyo3d_node PRIVATE include ${Boost_INCLUDE_DIRS})
+target_link_libraries(hokuyo3d_node ${Boost_LIBRARIES})
+ament_target_dependencies(hokuyo3d_node rclcpp sensor_msgs)
+
+install(TARGETS hokuyo3d_node DESTINATION lib/${PROJECT_NAME})
+install(DIRECTORY launch/ DESTINATION share/${PROJECT_NAME}/launch)
+
+ament_package()

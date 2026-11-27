@@ -1,17 +1,23 @@
 <?xml version="1.0"?>
-<package format="2">
+<package format="3">
   <name>hokuyo3d</name>
   <version>0.2.2</version>
-  <description>ROS driver node for HOKUYO 3D LIDARs</description>
+  <description>ROS 2 driver node for HOKUYO 3D LIDARs with VSSP protocol (port of at-wat/hokuyo3d)</description>
 
   <maintainer email="atsushi.w@ieee.org">Atsushi Watanabe</maintainer>
   <license>BSD</license>
   <author email="atsushi.w@ieee.org">Atsushi Watanabe</author>
 
-  <buildtool_depend>catkin</buildtool_depend>
+  <buildtool_depend>ament_cmake</buildtool_depend>
 
-  <depend>roscpp</depend>
+  <depend>rclcpp</depend>
   <depend>sensor_msgs</depend>
-  
-  <test_depend>roslint</test_depend>
+  <depend>libboost-dev</depend>
+  <depend>libboost-system-dev</depend>
+  <depend>libboost-chrono-dev</depend>
+  <depend>libboost-serialization-dev</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
 </package>
